@@ -9,6 +9,15 @@ import { navItems } from "@/data";
 import { FloatingNav } from "@/components/ui/FloatingNavbar";
 import Footer from "@/components/Footer";
 import Link from "next/link";
+import { getAllPosts } from "@/lib/blog";
+
+export async function generateStaticParams() {
+  const posts = getAllPosts();
+  
+  return posts.map((post) => ({
+    slug: post.slug,
+  }));
+}
 
 const getPostContent = (slug: string) => {
   const folder = path.join(process.cwd(), "content/blog");
