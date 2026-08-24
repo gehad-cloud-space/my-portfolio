@@ -1,7 +1,6 @@
 import React from "react";
 import { InfiniteMovingCards } from "./ui/InfiniteCards";
 
-// الكومبوننت ده مبقاش بيقرأ الفايلات، هو بس بيستقبل الداتا جاهزة ويعرضها
 const BlogPreview = ({ recentPosts }: { recentPosts: any[] }) => {
   return (
     <div className="py-20 w-full" id="blog-preview">

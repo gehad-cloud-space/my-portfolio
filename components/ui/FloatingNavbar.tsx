@@ -21,17 +21,13 @@ export const FloatingNav = ({
   className?: string;
 }) => {
   const { scrollYProgress } = useScroll();
-
-  // set true for the initial state so that nav bar is visible in the hero section
   const [visible, setVisible] = useState(true);
 
   useMotionValueEvent(scrollYProgress, "change", (current) => {
-    // Check if current is not undefined and is a number
     if (typeof current === "number") {
       let direction = current! - scrollYProgress.getPrevious()!;
 
       if (scrollYProgress.get() < 0.05) {
-        // also set true for the initial state
         setVisible(true);
       } else {
         if (direction < 0) {
@@ -58,7 +54,6 @@ export const FloatingNav = ({
           duration: 0.2,
         }}
         className={cn(
-          // التعديلات هنا: عرض 95% للموبايل مع سكرول مخفي، وتغيير المسافات للموبايل مع الحفاظ على مقاسات الديسكتوب
           "flex w-[95vw] md:max-w-fit md:min-w-[70vw] lg:min-w-fit overflow-x-auto overflow-y-hidden [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden fixed z-[5000] top-10 inset-x-0 mx-auto px-4 py-3 md:px-10 md:py-5 rounded-lg border border-black/.1 shadow-[0px_2px_3px_-1px_rgba(0,0,0,0.1),0px_1px_0px_0px_rgba(25,28,33,0.02),0px_0px_0px_1px_rgba(25,28,33,0.08)] items-center justify-start md:justify-center gap-4 md:space-x-4",
           className
         )}
@@ -74,12 +69,10 @@ export const FloatingNav = ({
             key={`link=${idx}`}
             href={navItem.link}
             className={cn(
-              // ضفنا whitespace-nowrap عشان الكلمة ماتتكسرش على سطرين في الموبايل
               "relative dark:text-neutral-50 items-center flex space-x-1 text-neutral-600 dark:hover:text-neutral-300 hover:text-neutral-500 whitespace-nowrap"
             )}
           >
             <span className="block sm:hidden">{navItem.icon}</span>
-            {/* التعديل هنا: تصغير الخط لـ 12px في الموبايل ورجوعه لـ sm في الديسكتوب */}
             <span className="text-[12px] sm:text-sm !cursor-pointer font-medium">{navItem.name}</span>
           </Link>
         ))}

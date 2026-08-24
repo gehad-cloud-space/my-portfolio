@@ -21,7 +21,6 @@ return (
         My <span className="text-purple">Technical Skills</span>
       </h1>
 
-      {/* التعديل هنا: grid-cols-1 للموبايل، sm:grid-cols-2 للتابلت، و lg:grid-cols-4 للديسكتوب */}
       <div className="w-full mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 max-w-5xl mx-auto px-5">
         {technicalSkills.map((card) => {
           const Icon = iconMap[card.title] || LuTerminal;

@@ -24,7 +24,6 @@ export const gridItems = [
     description: "",
     className: "lg:col-span-2 md:col-span-1 md:row-span-1",
     imgClassName: "",
-    // التعديل هنا: استخدام top- بالسالب مع z-50 عشان يبقى فوق الكرة الأرضية ومرفوع لفوق
     titleClassName: "justify-start relative -top-50 md:-top-2 z-50", 
     img: "",
     spareImg: "",

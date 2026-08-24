@@ -10,11 +10,9 @@ const RecentProjects = () => {
         A small selection of{" "}
         <span className="text-purple">recent projects</span>
       </h1>
-      {/* التعديل الأول: كبرنا الـ gap في الموبايل لـ gap-16 عشان ندي مساحة كافية */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 md:gap-6 p-4 mt-16">
         {projects.map((item) => (
           <div
-            // 2. قللنا الطول هنا لـ h-[22rem] بدل h-[25rem] عشان يلم على الكارت
             className="flex items-center justify-center w-full h-[22rem] sm:h-[28rem] lg:h-[30rem]"
             key={item.id}
           >
@@ -63,7 +61,6 @@ const RecentProjects = () => {
                 </div>
 
                 <div className="flex justify-center items-center">
-                  {/* التعديل التالت: ضفنا whitespace-nowrap وصغرنا الخط سنة عشان الكلمة ماتتكسرش */}
                   <p className="flex text-[10px] md:text-xs text-purple whitespace-nowrap">
                     Check Live Site
                   </p>
