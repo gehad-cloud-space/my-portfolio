@@ -62,7 +62,7 @@ const RecentProjects = () => {
 
                 <div className="flex justify-center items-center">
                   <p className="flex text-[10px] md:text-xs text-purple whitespace-nowrap">
-                    Check Live Site
+                    Check Repo
                   </p>
                   <FaLocationArrow className="ms-2" color="#CBACF9" />
                 </div>

@@ -1,37 +1,37 @@
 "use client";
-
 import React from "react";
+import { transformDriveLink } from "../lib/utils";
 
 const certificates = [
   {
     title: "AWS Certified Solutions Architect – Associate",
     issuer: "Amazon Web Services",
     image: "/certs/aws-saa.png",
-    link: "https://www.credly.com/badges/ea25ba74-d04b-4e7e-aa20-f6173bbe8c69/public_url",
+    href: "https://www.credly.com/badges/ea25ba74-d04b-4e7e-aa20-f6173bbe8c69/public_url",
   },
   {
     title: "Certified Kubernetes Administrator (CKA)",
     issuer: "Linux Foundation",
     image: "/certs/cka.png",
-    link: "https://www.credly.com/badges/f203c654-afa6-471e-9034-6a86387e6705/public_url",
+    href: "https://www.credly.com/badges/f203c654-afa6-471e-9034-6a86387e6705/public_url",
   },
   {
     title: "Kubernetes and Cloud Native Associate (KCNA)",
     issuer: "Linux Foundation",
     image: "/certs/kcna.png",
-    link: "https://www.credly.com/badges/cf12e08d-6878-4c24-aa3c-d8dd8531d11e/public_url",
+    href: "https://www.credly.com/badges/cf12e08d-6878-4c24-aa3c-d8dd8531d11e/public_url",
   },
   {
     title: "Linux Foundation Certified IT Associate (LFCA)",
     issuer: "Linux Foundation",
     image: "/certs/lfca.png",
-    link: "https://www.credly.com/badges/113a7ab2-df48-4bcf-8862-940efc5cf6e9/public_url",
+    href: "https://www.credly.com/badges/113a7ab2-df48-4bcf-8862-940efc5cf6e9/public_url",
   },
   {
     title: "Microsoft Azure Fundamentals (AZ-900)",
     issuer: "Microsoft",
     image: "/certs/azure.png",
-    link: "https://learn.microsoft.com/api/credentials/share/en-us/GehadGamalkamel/E64977E92F9BDCF3?sharingId=5316A9871B88141C",
+    href: "https://learn.microsoft.com/api/credentials/share/en-us/GehadGamalkamel/E64977E92F9BDCF3?sharingId=5316A9871B88141C",
   },
   {
     title: "Certified Kubernetes Security Specialist (CKS)",
@@ -70,7 +70,7 @@ const CertCard = ({
     image: string;
     accent?: string;
     status?: string;
-    link?: string;
+    href?: string;
   };
 }) => {
   const CardContent = (
@@ -98,7 +98,7 @@ const CertCard = ({
     </>
   );
 
-  if (!cert.link) {
+  if (!cert.href) {
     return (
       <div className="group relative overflow-hidden rounded-[2rem] border border-white/10 bg-slate-950/80 shadow-[0_0_15px_#CBACF9/20] transition-all duration-300 hover:-translate-y-1 hover:border-[#CBACF9]/50 w-full sm:w-[340px] min-h-[280px] sm:min-h-[370px] h-auto flex flex-col justify-center">
         {CardContent}
@@ -106,14 +106,34 @@ const CertCard = ({
     );
   }
 
+  const [hovered, setHovered] = React.useState(false);
+
   return (
-    <a
-      href={cert.link}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="group relative overflow-hidden rounded-[2rem] border border-white/10 bg-slate-950/80 shadow-[0_0_15px_#CBACF9/20] transition-all duration-300 hover:-translate-y-1 hover:border-[#CBACF9]/50 w-full sm:w-[340px] min-h-[280px] sm:min-h-[370px] h-auto flex flex-col justify-center block text-decoration-none"
-    >
-      {CardContent}
-    </a>
+    <>
+      <button
+        type="button"
+        onClick={() => {
+          if (cert.href && typeof window !== "undefined") {
+            const url = transformDriveLink(cert.href);
+            window.open(url, "_blank", "noopener,noreferrer");
+          }
+        }}
+        onMouseEnter={() => setHovered(true)}
+        onMouseLeave={() => setHovered(false)}
+        onFocus={() => setHovered(true)}
+        onBlur={() => setHovered(false)}
+        aria-label={`Open ${cert.title}`}
+        className="group relative overflow-hidden rounded-[2rem] border border-white/10 bg-slate-950/80 shadow-[0_0_15px_#CBACF9/20] transition-all duration-300 hover:-translate-y-1 hover:border-[#CBACF9]/50 w-full sm:w-[340px] min-h-[280px] sm:min-h-[370px] h-auto flex flex-col justify-center block text-decoration-none text-left">
+        {CardContent}
+      </button>
+
+      {hovered && cert.href && (
+        <div className="fixed left-0 right-0 bottom-6 flex justify-center z-50 pointer-events-none">
+          <div className="max-w-3xl px-4 py-2 rounded bg-black/85 text-white text-sm truncate">
+            {transformDriveLink(cert.href)}
+          </div>
+        </div>
+      )}
+    </>
   );
 };

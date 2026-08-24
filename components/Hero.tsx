@@ -39,13 +39,14 @@ const Hero = () => {
           <p className="md:tracking-wider my-4 text-sm md:text-lg lg:text-xl text-gray-300">
             Hi! I'm Gehad, a DevOps Engineer.
           </p>
-          <a href="/Gehad_Gamal_CV.pdf" target="_blank" rel="noopener noreferrer" className="mt-2  inline-block">
-            <MagicButton
-              title="Download Resume"
-              icon={<FaDownload />}
-              position="right"
-            />
-          </a>
+            <div className="mt-2 inline-block">
+              <MagicButton
+                title="Download Resume"
+                icon={<FaDownload />}
+                position="right"
+                href="https://drive.google.com/drive/folders/1NC5w7SQx-upYaqUC3xZASHP9-Di3YolL?usp=drive_link"
+              />
+            </div>
         </div>
         {/*logos*/}
         <div className="flex justify-center lg:justify-end items-center order-1 lg:order-2 w-full relative min-h-[320px] md:min-h-[450px] -mt-6 lg:-mt-28 lg:mr-0 lg:translate-x-0">
